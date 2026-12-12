@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | العالم في صورة أوضح</title>
+<style>
+:root{--green:#087f5b;--ink:#142033;--muted:#667085;--line:#e8edf2}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{width:min(1100px,92%);margin:auto}a{text-decoration:none;color:inherit}
+.top{background:#111c2d;color:#dce5ee;padding:7px 0;font-size:12px}.top .wrap{display:flex;justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}.head{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}.logo{background:linear-gradient(145deg,#0b9b70,#064e3b);color:white;border-radius:14px;width:48px;height:48px;display:grid;place-items:center;font-size:27px;font-weight:bold}.name{font-size:29px;font-weight:900}.tagline{font-size:11px;color:var(--muted)}
+.search{border:1px solid var(--line);border-radius:10px;padding:7px 12px;width:290px;background:#fafbfc}.search input{border:0;outline:0;background:none;width:100%}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:25px;overflow:auto;white-space:nowrap}nav a{padding:12px 0;display:block;font-size:14px}nav a:hover{color:var(--green)}
+.ticker{background:#e9f6f0;color:#235c48;padding:9px 0;font-size:13px}.ticker b{background:var(--green);color:#fff;padding:4px 10px;border-radius:5px;margin-left:10px}
+main{padding:28px 0 50px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.heading h2{font-size:21px;margin:0}.heading h2:before{content:"";display:inline-block;width:5px;height:22px;background:var(--green);margin-left:10px;vertical-align:middle;border-radius:4px}
+.hero{border-radius:18px;min-height:310px;padding:28px;color:white;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#071522ed,#07152216),linear-gradient(130deg,#087f5b,#142d48 60%,#25334a);position:relative;overflow:hidden}.hero:after{content:"م";position:absolute;left:30px;top:-110px;font-size:350px;color:#ffffff0b;font-weight:bold}.pill{background:#e6f5ee;color:var(--green);border-radius:5px;padding:4px 10px;font-size:11px;font-weight:bold;width:max-content}.hero .pill{background:#0a9b70;color:white}.hero h1{font-size:clamp(24px,4vw,36px);line-height:1.5;max-width:700px;margin:12px 0 6px;position:relative}.hero p{color:#d9e4ec;margin:0;position:relative}.meta{font-size:11px;color:#8993a3;margin-top:9px}.hero .meta{color:#c8d3dd}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;margin-top:30px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #17243812}.art{height:130px;display:grid;place-items:center;font-size:43px;color:white;background:linear-gradient(135deg,#0f766e,#164e63)}.art.blue{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}.art.gold{background:linear-gradient(135deg,#a16207,#713f12)}.art.purple{background:linear-gradient(135deg,#7e22ce,#3b0764)}.body{padding:14px}.body h3{font-size:15px;line-height:1.6;margin:8px 0 5px}.body p{font-size:12px;color:var(--muted);margin:0}
+.sidebox{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.sidebox h3{margin:0 0 10px;font-size:16px}.sidebox p{font-size:12px;color:var(--muted)}.quick{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+footer{background:#111c2d;color:#dce5ee;padding:28px 0;font-size:13px}footer p{color:#aab6c5;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#07111dcc;z-index:5;padding:18px;overflow:auto;place-items:center}.modal.show{display:grid}.dialog{background:white;border-radius:17px;padding:25px;max-width:680px;width:100%;position:relative}.dialog button{position:absolute;left:13px;top:10px;border:0;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.dialog h2{margin-top:10px}.dialog p{color:#4b5563}.notice{font-size:11px;background:#fff7e6;color:#805600;padding:9px;border-radius:8px;margin-top:15px}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.search{width:100%}}@media(max-width:520px){.cards{grid-template-columns:1fr}.top{font-size:10px}.hero{min-height:270px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="date"></span><span>مدار | العالم في صورة أوضح</span></div></div>
+<header><div class="wrap head"><a class="brand" href="#"><span class="logo">م</span><span><span class="name">مَدار</span><br><span class="tagline">العالم في صورة أوضح</span></span></a><form class="search" onsubmit="searchNews(event)"><input id="q" placeholder="ابحث في موضوعات مدار..."></form></div></header>
+<nav><div class="wrap"><a href="#home">الرئيسية</a><a href="#egypt">مصر</a><a href="#world">العالم</a><a href="#politics">سياسة</a><a href="#economy">اقتصاد</a><a href="#sports">رياضة</a><a href="#tech">تكنولوجيا</a></div></nav>
+<div class="ticker"><div class="wrap"><b>موجز مدار</b> أهم الأحداث في مكان واحد.. اقرأ الخبر وافهم خلفيته وتأثيره.</div></div>
+<main class="wrap" id="home">
+<div class="heading"><h2>أبرز الموضوعات</h2><span class="meta">قراءة واضحة بلا حشو</span></div>
+<section class="hero" onclick="openStory('مدار.. نافذتك لمتابعة أخبار مصر والعالم','مصر والعالم','منصة مدار تجمع لك أهم الأحداث في مكان واحد. نعرض الخبر بوضوح، ثم نشرح خلفيته ولماذا يهم القارئ وما الذي قد يعنيه.')">
+<span class="pill">فكرة مدار</span><h1>مش بس تعرف إيه اللي حصل.. افهم ليه حصل وإيه اللي جاي</h1><p>أخبار مصر والعالم بأسلوب مبسط، جذاب، ومبني على مصادر واضحة.</p><span class="meta">فريق مدار · تعرّف على أسلوبنا</span>
+</section>
+<div class="columns"><section><div class="heading"><h2>اقرأ وافهم</h2><span class="meta" id="count">6 موضوعات تعريفية</span></div>
+<div class="cards" id="cards">
+<article class="card" data-cat="مصر" data-title="مصر.. ما وراء الخبر المحلي" onclick="openStory('مصر.. ما وراء الخبر المحلي','مصر','هنا نضع ملخصًا لأهم التطورات المحلية، ثم نوضح خلفية القرار أو الحدث، والجهات المعنية، وما الذي يتغير بالنسبة للمواطن. عند نشر خبر فعلي ستجد المصدر وتاريخ التحديث بوضوح.')"><div class="art">🇪🇬</div><div class="body"><span class="pill">مصر</span><h3>مصر.. ما وراء الخبر المحلي</h3><p>ما الذي حدث؟ ولماذا يستحق المتابعة؟</p></div></article>
+<article class="card" data-cat="العالم" data-title="العالم في مشهد واحد" onclick="openStory('العالم في مشهد واحد','العالم','نلخص التطورات الدولية ونشرح أطراف الحدث وخلفيته وتأثيراته المحتملة، مع التمييز بين المعلومات المؤكدة والتحليلات.')"><div class="art blue">🌍</div><div class="body"><span class="pill">العالم</span><h3>العالم في مشهد واحد</h3><p>أهم التطورات الدولية من غير تعقيد.</p></div></article>
+<article class="card" data-cat="اقتصاد" data-title="الاقتصاد ببساطة" onclick="openStory('الاقتصاد ببساطة','اقتصاد','نشرح المؤشرات والأسعار والقرارات الاقتصادية بلغة سهلة: ما معناها؟ وكيف يمكن أن تؤثر على الأسواق والأفراد؟')"><div class="art gold">📊</div><div class="body"><span class="pill">اقتصاد</span><h3>الاقتصاد ببساطة</h3><p>أرقام وقرارات.. لكن بلغة مفهومة.</p></div></article>
+<article class="card" data-cat="سياسة" data-title="القصة السياسية وراء العنوان" onclick="openStory('القصة السياسية وراء العنوان','سياسة','نقدم خلفية موجزة للأحداث السياسية، ونوضح الأطراف والمواقف والسياق من دون خلط الخبر بالرأي.')"><div class="art purple">🏛️</div><div class="body"><span class="pill">سياسة</span><h3>القصة السياسية وراء العنوان</h3><p>السياق والأطراف وما الذي قد يتغير.</p></div></article>
+<article class="card" data-cat="رياضة" data-title="الرياضة.. أكثر من نتيجة" onclick="openStory('الرياضة.. أكثر من نتيجة','رياضة','نتابع النتائج والبطولات والقرارات الرياضية، مع تقديم خلفية سريعة وأهم ما تعنيه النتيجة للجمهور.')"><div class="art">⚽</div><div class="body"><span class="pill">رياضة</span><h3>الرياضة.. أكثر من نتيجة</h3><p>الحدث وأهميته وما وراء النتيجة.</p></div></article>
+<article class="card" data-cat="تكنولوجيا" data-title="التكنولوجيا تغيّر يومنا" onclick="openStory('التكنولوجيا تغيّر يومنا','تكنولوجيا','نشرح أخبار التقنية والذكاء الاصطناعي والابتكار، وما الذي تعنيه للمستخدم العادي.')"><div class="art blue">💡</div><div class="body"><span class="pill">تكنولوجيا</span><h3>التكنولوجيا تغيّر يومنا</h3><p>أحدث الابتكارات وتأثيرها في حياتنا.</p></div></article>
+</div><div id="empty" class="sidebox" style="display:none;text-align:center">لا توجد نتائج مطابقة لبحثك.</div></section>
+<aside><div class="sidebox"><h3>طريقة مدار في عرض الخبر</h3><div class="quick">01 — الخبر في دقيقة</div><div class="quick">02 — الحكاية وراء الخبر</div><div class="quick">03 — لماذا يهمك؟</div><div class="quick">04 — المصادر والتحديثات</div></div><div class="sidebox"><h3>مبدأنا التحريري</h3><p>لا ننشر العناوين المضللة. نوضح مصدر كل خبر وتاريخه، ونفصل بين الوقائع والتحليل والرأي.</p></div><div class="sidebox"><h3>تنبيه مهم</h3><p>هذه نسخة أولية بتصميم تجريبي. الموضوعات المعروضة أمثلة تعريفية وليست أخبارًا حديثة مؤكدة.</p></div></aside></div>
+</main>
+<footer><div class="wrap"><strong style="font-size:23px">مَدار</strong><p>العالم في صورة أوضح.</p><p>منصة إخبارية تجريبية — يلزم ربطها بمصادر أخبار موثوقة ونظام إدارة محتوى قبل النشر الفعلي.</p>© مدار</div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeStory()"><div class="dialog"><button onclick="closeStory()">×</button><span class="pill" id="storyCat"></span><h2 id="storyTitle"></h2><p id="storyText"></p><div class="notice">نموذج توضيحي: لا يمثل هذا المحتوى خبرًا عاجلًا أو تقريرًا منشورًا من مصدر إخباري.</div></div></div>
+<script>
+document.getElementById('date').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+function openStory(t,c,d){document.getElementById('storyTitle').textContent=t;document.getElementById('storyCat').textContent=c;document.getElementById('storyText').textContent=d;document.getElementById('modal').classList.add('show')}
+function closeStory(){document.getElementById('modal').classList.remove('show')}
+function searchNews(e){e.preventDefault();let q=document.getElementById('q').value.trim().toLowerCase(),items=[...document.querySelectorAll('.card')],shown=0;items.forEach(x=>{let ok=(x.dataset.title+' '+x.dataset.cat).toLowerCase().includes(q);x.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block';document.getElementById('count').textContent=shown+' موضوعات';}
+</script>
+</body></html>
